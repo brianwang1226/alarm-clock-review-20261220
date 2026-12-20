@@ -6,9 +6,13 @@ import { join } from "node:path";
 const review =
   "Five stars: screams at 6:30, survives 4 snoozes, and still takes the blame like a pro.";
 
+const CAP = 140;
 const length = [...review].length;
-if (length < 1 || length > 140) {
-  throw new Error(`review runs ${length} chars, past the 140 cap`);
+if (length < 1 || length > CAP) {
+  throw new Error(`review runs ${length} chars, past the ${CAP} cap`);
+}
+if (review.includes("\n")) {
+  throw new Error("review must stay on one line");
 }
 
 const target = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
